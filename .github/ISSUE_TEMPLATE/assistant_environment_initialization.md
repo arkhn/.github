@@ -9,13 +9,7 @@ labels: "type/feature, assistant"
 
 <!-- One sentence on the pilot: client, service, kick-off date + link to the launch slides -->
 
-## Planning
-
-<!-- Dates agreed with the client at kick-off -->
-- environment deployed:
-- VPN up:
-- data connection (Harvester):
-- first users (référents):
+**Planning:** env <!-- date --> · VPN <!-- date --> · data <!-- date --> · first users <!-- date -->
 
 ## Deployment context
 
@@ -23,17 +17,8 @@ labels: "type/feature, assistant"
 - CR of the technical workshop: <!-- link -->
 - Hospital software (DPI) and other sources: <!-- e.g. ARIA (SQL + SMB share), Hopital Web (MariaDB), Easily, HM (Oracle)... -->
 - Client technical contact: <!-- name, email -->
-- Slack channel: <!-- #proj--client--assistant -->
-
-**Standalone ?**
-
-- [ ] New standalone environment
-- [ ] Assistant added on top of the existing EDS stack
-
-**Hosting ?**
-
-- [ ] Cloud AZNetwork (application) + Scaleway (GPU inference) — site-to-site IPsec VPN
-- [ ] On-premise
+- Standalone env or on top of the EDS stack: <!-- ... -->
+- Hosting: <!-- cloud AZNetwork / on-premise -->
 
 ## Documentation
 
