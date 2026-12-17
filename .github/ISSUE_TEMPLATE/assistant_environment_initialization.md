@@ -23,7 +23,6 @@ labels: "type/feature, assistant"
 ## Documentation
 
 - [ ] QA technique / pré-requis techniques validated with the client
-- [ ] create the network matrix from the [template](https://docs.google.com/spreadsheets/d/1alDJeLtSJYfj5BgJ16rupT2A3ho0JEA2MJbd2XBu2oU/edit?gid=0#gid=0)
 - [ ] record the new environment in the [env summary](https://docs.google.com/spreadsheets/d/1F_vPzAkQai56mJirW4nuIr4HnAOnrGgGtypJUDHQiHs/edit?gid=0#gid=0)
 - [ ] create the ["How to connect" page](https://www.notion.so/arkhn/Hospital-access-How-to-connect-to-cde891dea219407f90182dd1a7373c90?source=copy_link)
 
@@ -31,7 +30,7 @@ labels: "type/feature, assistant"
 
 <!-- What the client must provide. Owner on Arkhn side: project manager, with DevOps for technical details -->
 
-- [ ] Network matrix sent to the client and validated
+- [ ] Network matrix created from the [template](https://docs.google.com/spreadsheets/d/1alDJeLtSJYfj5BgJ16rupT2A3ho0JEA2MJbd2XBu2oU/edit?gid=0#gid=0), sent to the client and validated
 - [ ] VPN parameters exchanged (peer, PSK, local networks) <!-- note opening hours if the VPN is restricted -->
 - [ ] Public IP(s) of the hospital — one is enough at pilot stage
 - [ ] DNS entry created: <!-- e.g. arkhn.client.fr -->
