@@ -51,7 +51,7 @@ labels: "type/feature, assistant"
    - 8 cores
    - 500 GB disk, / = 100 GB, /home = 100 GB, /var = the rest. Double once the project gets mature.
 - [ ] Send AZNetwork the list of flows to open, taken from the network matrix:
-    - users' workstations (hospital networks, through the VPN) → the env, port 443 and/or 80 (depends on the hospital: defined at the start of the project, in the network matrix)
+    - users' workstations (hospital networks, through the VPN) → the env and port 
     - Arkhn bastion → the env, port 22 (SSH)
     - the env → nexus.arkhn.io, ssh.github.com, azmonitoring.arkhn.io, json-schema.org, litellm.arkhn.io, gpu-*.arkhn.io (443)
     - the env → the hospital's data sources and AD (ports listed in the network matrix)
