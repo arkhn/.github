@@ -31,8 +31,7 @@ labels: "type/feature, assistant"
 <!-- What the client must provide. Owner on Arkhn side: project manager, with DevOps for technical details -->
 
 - [ ] Network matrix created from the [template](https://docs.google.com/spreadsheets/d/1alDJeLtSJYfj5BgJ16rupT2A3ho0JEA2MJbd2XBu2oU/edit?gid=0#gid=0), sent to the client and validated
-- [ ] VPN parameters exchanged (peer, PSK, local networks) <!-- note opening hours if the VPN is restricted -->
-- [ ] Public IP(s) of the hospital — one is enough at pilot stage
+- [ ] VPN parameters exchanged: peer (the hospital's public IP), PSK, local networks <!-- note opening hours if the VPN is restricted -->
 - [ ] DNS entry created: <!-- e.g. arkhn.client.fr -->
 - [ ] TLS certificate — signed by the hospital, delivered by mail or secure link. **Create the CSR on the VM and send it**, and ask for the full chain (intermediate and root CA), not just the leaf ([Certificats TLS](https://app.notion.com/p/2b2403a7adf380cea44de56656f09971)). If Let's Encrypt: ask for a DNS token limited to the `_acme-challenge` record
 - [ ] LDAP / AD — ask for the server address (LDAPS), a read-only bind account, the base DN, the group name if access is restricted ([SSO Configuration through LDAP](https://app.notion.com/p/373403a7adf3802d93d0d2d82e805e34)), plus a test account (or a clinical sponsor who tests for us)
@@ -44,14 +43,18 @@ labels: "type/feature, assistant"
 ### Machine preparation
 
 <!-- Cloud AZNetwork -->
+- [ ] Ask AZNetwork sysadmins to create a new network for the env and provide the associated VLAN tag — can start in parallel with the client pre-requisites
 - [ ] Check there is enough capacity (RAM) on the Proxmox hypervisor
 - [ ] [Create the machine in AZNetwork](https://app.notion.com/p/arkhn/Cr-ation-de-VM-AZNetwork-Proxmox-318403a7adf380f49d63d4c0f39add56?source=copy_link)
    - Debian 12
    - 32 GB RAM
    - 8 cores
    - 500 GB disk, / = 100 GB, /home = 100 GB, /var = the rest. Double once the project gets mature.
-- [ ] Ask AZNetwork sysadmins to create a new network for the env and provide the associated VLAN tag
-- [ ] Ask AZNetwork to allow users to access ports 80 and 443
+- [ ] Send AZNetwork the list of flows to open, taken from the network matrix:
+    - users' workstations (hospital networks, through the VPN) → the env, ports 80 and 443
+    - Arkhn bastion → the env, port 22 (SSH)
+    - the env → nexus.arkhn.io, ssh.github.com, azmonitoring.arkhn.io, json-schema.org, litellm.arkhn.io, gpu-*.arkhn.io (443)
+    - the env → the hospital's data sources and AD (ports listed in the network matrix)
 - [ ] Share the machine IPs with the client (network matrix, DNS, VPN)
 
 <!-- On-premise / on top of the EDS stack: delete the block above, then follow the Initial setup (v2), Platform mode -->
@@ -72,8 +75,7 @@ labels: "type/feature, assistant"
     - Data source accounts, AD bind account
 - [ ] Configure a VPN tunnel
 - [ ] Configure TLS
-- [ ] Configure LDAP (check the AD is reachable from the machine)
-- [ ] Configure Authelia
+- [ ] Configure LDAP authentication in Authelia (check the AD is reachable from the machine)
 - [ ] Configure the connections between Assistant (Harvester) and the hospital software
 
 ### Config checklist
