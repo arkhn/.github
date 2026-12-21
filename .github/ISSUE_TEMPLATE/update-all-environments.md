@@ -51,12 +51,14 @@ type: "Task"
 - [ ] besancon
 - [ ] chuga
 - [ ] clermont-edd
+- [ ] clermont-eds
 - [ ] fss-edd
 - [ ] hcl
 - [ ] icm
 - [ ] iuct
 - [ ] metz-thionville
 - [ ] nice
+- [ ] nimes
 - [ ] ramsay
 - [ ] reunion
 - [ ] telethon
